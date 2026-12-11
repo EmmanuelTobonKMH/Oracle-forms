@@ -48,7 +48,7 @@ This schema is archived and no longer maintained.
     2. The tablespace name where to install the schema into
     3. The temporary tablespace name for the `OE` user
     4. The password of the `HR` user
-    5. The `SYS` password
+    5. Reserved placeholder (any value, ignored). The `SYS` password is prompted for interactively (input hidden)
     6. The full path of this parent directory
     7. The full path of a directory where to write the install log file to
     8. The version number `3`
