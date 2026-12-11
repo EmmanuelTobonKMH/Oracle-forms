@@ -75,9 +75,10 @@ PROMPT
 PROMPT specify password for HR as parameter 4:
 DEFINE passhr   = &4
 PROMPT 
-PROMPT specify password for SYS as parameter 5:
-DEFINE pass_sys = &5
-PROMPT 
+PROMPT parameter 5 is reserved (ignored); the SYS password is requested interactively
+PROMPT so that it is never passed on the command line or stored in the script:
+ACCEPT pass_sys CHAR PROMPT 'Enter password for SYS: ' HIDE
+PROMPT
 PROMPT specify directory path for the data files as parameter 6:
 DEFINE data_path = &6
 PROMPT
