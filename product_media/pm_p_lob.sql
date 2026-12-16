@@ -54,7 +54,9 @@ Rem
 
 SET CONCAT '.'
 
-DEFINE pm_pass        = &1
+Rem Parameter 1 (the PM password) is intentionally not substituted into the
+Rem HOST command below: it would be exposed in the OS process list and
+Rem passed to the operating system shell. sqlldr prompts for the password.
 DEFINE pm_dat_path    = &2
 DEFINE pm_log_path    = &3
 DEFINE pm_wrk_path    = &4
@@ -64,6 +66,6 @@ DEFINE ctl_file = &pm_dat_path.pm_p_lob.ctl
 DEFINE dat_file = &pm_wrk_path.pm_p_lob.dat
 DEFINE log_file = &pm_log_path.pm_p_lob.log
 
-HOST sqlldr pm/&pm_pass@&connect_string -
+HOST sqlldr userid=pm@&connect_string -
   control=&ctl_file data=&dat_file log=&log_file
 
